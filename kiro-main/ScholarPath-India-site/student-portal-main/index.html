@@ -1,0 +1,805 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="description" content="Student Portal India – Find scholarships, education loans, eligibility checker and support in one place." />
+  <title>ScholarPath India – Scholarships & Loans for Students</title>
+  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ───────────────── NAV ───────────────── -->
+<header class="navbar" id="top">
+  <div class="nav-inner">
+    <a href="#/top" class="logo">
+      <span class="logo-icon">🎓</span>
+      <span class="logo-text">ScholarPath<span class="logo-accent">India</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#/top" data-i18n="nav.home">Home</a>
+      <a href="#/scholarships" data-i18n="nav.scholarships">Scholarships</a>
+      <a href="#/loans" data-i18n="nav.loans">Loans</a>
+      <a href="#/content" data-i18n="nav.resources">Resources</a>
+      <a href="#/support" data-i18n="nav.support">Support</a>
+      <a href="#/contact" data-i18n="nav.contact">Contact Us</a>
+      <a href="#/checker" class="btn-nav" data-i18n="nav.checker">Check eligibility</a>
+    </nav>
+    <div class="nav-right-actions">
+      <a href="#/login" id="navLoginLink" class="btn-login-header" data-i18n="nav.login">Login</a>
+      <div class="lang-toggle" role="group" aria-label="Language / भाषा">
+        <button type="button" class="lang-btn" data-lang="en" lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="hi" lang="hi">हिन्दी</button>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-controls="navLinks" aria-expanded="false" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- ───────────────── HERO ───────────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">STUDENT AID · INDIA</div>
+    <h1>Find funding for<br><span class="grad-text">your education.</span></h1>
+    <p class="hero-sub">Explore scholarships and compare education loans across India. Check which schemes may fit your profile for free.</p>
+    <div class="hero-btns">
+      <a href="#/checker" class="btn-primary">Check eligibility →</a>
+      <a href="#/scholarships" class="btn-secondary">Browse scholarships</a>
+    </div>
+  </div>
+  <img class="campus" src="campus.svg" alt="">
+</section>
+
+<!-- ───────────────── 4 ICON CARDS ───────────────── -->
+<section class="four-cards">
+  <div class="container">
+    <div class="cards-grid">
+      <a href="#/scholarships" class="card-icon scholarships-card">
+        <div class="card-emoji">🏆</div>
+        <h3>Scholarships</h3>
+        <p>Central, State, Private & CSR schemes. India-wide coverage.</p>
+        <span class="card-cta">Explore →</span>
+      </a>
+      <a href="#/loans" class="card-icon loans-card">
+        <div class="card-emoji">🏦</div>
+        <h3>Education Loans</h3>
+        <p>Compare banks, rates, margin, subsidy & guarantees.</p>
+        <span class="card-cta">Compare →</span>
+      </a>
+      <a href="#/content" class="card-icon content-card">
+        <div class="card-emoji">📚</div>
+        <h3>Resources</h3>
+        <p>Document checklists, guides, glossary & calculators.</p>
+        <span class="card-cta">Learn →</span>
+      </a>
+      <a href="#/support" class="card-icon support-card">
+        <div class="card-emoji">🤝</div>
+        <h3>Help & Support</h3>
+        <p>Official helplines, emails, fraud prevention tips.</p>
+        <span class="card-cta">Get Help →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── ELIGIBILITY CHECKER ───────────────── -->
+<section class="section" id="checker">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="nav.tag">✨ Eligibility Navigator</span>
+      <h2 data-i18n="nav.title">Scholarship Eligibility Navigator</h2>
+      <p data-i18n="nav.intro">Answer a few questions. We check each scheme's rules, warn you about schemes that cannot be combined and certificates that will expire, and list what to do first.</p>
+    </div>
+    <div class="checker-card nav-card">
+      <div class="nav-toolbar">
+        <p class="nav-privacy" data-i18n="nav.privacy">🔒 Your answers are saved only in this browser. Nothing is sent to any server.</p>
+        <button type="button" id="navClear" class="btn-ghost" data-i18n="nav.clear">Clear my data</button>
+      </div>
+      <div id="navNotice" class="nav-notice hidden" role="status"></div>
+
+      <form id="navForm" novalidate>
+        <div class="nav-progress" id="navProgress" aria-live="polite"></div>
+
+        <!-- Step 1 -->
+        <fieldset class="nav-step" data-step="1">
+          <legend data-i18n="nav.step1">About you</legend>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nLevel" data-i18n="f.level">Study level</label>
+              <select id="nLevel" name="level" required></select>
+            </div>
+            <div class="form-group">
+              <label for="nState" data-i18n="f.state">State / UT where you live (domicile)</label>
+              <select id="nState" name="state" required></select>
+            </div>
+            <div class="form-group">
+              <label for="nGender" data-i18n="f.gender">Gender</label>
+              <select id="nGender" name="gender"></select>
+            </div>
+            <div class="form-group">
+              <label for="nCategory" data-i18n="f.category">Social category</label>
+              <select id="nCategory" name="category"></select>
+            </div>
+            <div class="form-group full-width">
+              <label class="nav-check" for="nMinority">
+                <input type="checkbox" id="nMinority" name="minority" />
+                <span data-i18n="f.minority">I belong to a notified minority community</span>
+              </label>
+            </div>
+            <fieldset class="form-group full-width nav-checks">
+              <legend data-i18n="f.special">Special situation (tick all that apply)</legend>
+              <div id="nSpecial"></div>
+            </fieldset>
+          </div>
+        </fieldset>
+
+        <!-- Step 2 -->
+        <fieldset class="nav-step" data-step="2" hidden>
+          <legend data-i18n="nav.step2">Money and marks</legend>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nIncome" data-i18n="f.income">Total yearly income of your family (₹)</label>
+              <input type="number" id="nIncome" name="income" min="0" step="1000" inputmode="numeric" aria-describedby="nIncomeHelp" />
+              <small id="nIncomeHelp" class="nav-help" data-i18n="f.income.help"></small>
+            </div>
+            <div class="form-group">
+              <label for="nMarks" data-i18n="f.marks">Marks in your last exam (%)</label>
+              <input type="number" id="nMarks" name="marks" min="0" max="100" step="0.1" inputmode="decimal" aria-describedby="nMarksHelp" />
+              <small id="nMarksHelp" class="nav-help" data-i18n="f.marks.help"></small>
+            </div>
+            <div class="form-group full-width">
+              <label for="nPercentile" data-i18n="f.percentile80">Was your Class 12 board result above the 80th percentile?</label>
+              <select id="nPercentile" name="percentile80" aria-describedby="nPercentileHelp"></select>
+              <small id="nPercentileHelp" class="nav-help" data-i18n="f.percentile80.help"></small>
+            </div>
+            <fieldset class="form-group full-width nav-checks">
+              <legend data-i18n="f.held">Scholarships you already receive or have applied for this year</legend>
+              <small class="nav-help" data-i18n="f.held.help"></small>
+              <div id="nHeld"></div>
+            </fieldset>
+          </div>
+        </fieldset>
+
+        <!-- Step 3 -->
+        <fieldset class="nav-step" data-step="3" hidden>
+          <legend data-i18n="nav.step3">Your certificates</legend>
+          <p class="nav-help" data-i18n="f.certs.help">Tell us when each one was issued.</p>
+          <div id="nCerts" class="nav-certs"></div>
+          <div class="form-group nav-termend">
+            <label for="nTermEnd"><span data-i18n="f.termEnd">When does your current academic year end?</span> <em data-i18n="nav.optional">optional</em></label>
+            <input type="date" id="nTermEnd" name="termEnd" aria-describedby="nTermEndHelp" />
+            <small id="nTermEndHelp" class="nav-help" data-i18n="f.termEnd.help"></small>
+          </div>
+        </fieldset>
+
+        <div class="form-footer nav-actions">
+          <button type="button" id="navBack" class="btn-ghost" data-i18n="nav.back">← Back</button>
+          <button type="button" id="navNext" class="btn-primary" data-i18n="nav.next">Next →</button>
+          <button type="submit" id="navShow" class="btn-primary btn-large" data-i18n="nav.show">🔍 Show my results</button>
+        </div>
+      </form>
+
+      <div id="navResults" class="nav-results" aria-live="polite" tabindex="-1"></div>
+    </div>
+  </div>
+</section>
+<!-- ───────────────── SCHOLARSHIPS ───────────────── -->
+<section class="section section-dark" id="scholarships">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🏆 All India</span>
+      <h2>Scholarships Directory</h2>
+      <p>Browse Central Government, Rajasthan State, and Private/CSR scholarships. Click any card for full details.</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="central">🏛️ Central Govt</button>
+      <button class="filter-btn" data-filter="rajasthan">🏜️ Rajasthan</button>
+      <button class="filter-btn" data-filter="private">🏢 Private / CSR</button>
+      <button class="filter-btn" data-filter="girl">👩 For Girls</button>
+      <button class="filter-btn" data-filter="pwd">♿ For PwD</button>
+      <button class="filter-btn" data-filter="merit">🌟 Merit Based</button>
+      <button class="filter-btn" data-filter="minority">🕌 Minority</button>
+      <button class="filter-btn" data-filter="overseas">🌐 Overseas</button>
+    </div>
+
+    <div class="scholarships-grid" id="scholarshipGrid">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── SCHOLARSHIP MODAL ───────────────── -->
+<div class="modal-overlay" id="scholarshipModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ───────────────── LOANS ───────────────── -->
+<section class="section" id="loans">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🏦 Finance</span>
+      <h2>Education Loans</h2>
+      <p>Compare SBI and government-backed loan products. Understand interest rates, margin, subsidy & repayment.</p>
+    </div>
+
+    <!-- Glossary strip -->
+    <div class="glossary-strip">
+      <span class="gloss-item" title="Financial aid that does NOT need repayment if rules followed.">💡 Scholarship ≠ Loan</span>
+      <span class="gloss-item" title="Government pays some interest for a defined period.">📉 Interest Subsidy</span>
+      <span class="gloss-item" title="Govt guarantee to bank; does NOT remove your repayment duty.">🛡️ Credit Guarantee</span>
+      <span class="gloss-item" title="Your contribution toward course cost not funded by loan.">💸 Margin</span>
+      <span class="gloss-item" title="Course duration + extra time before EMI starts. Interest still accrues.">⏳ Moratorium</span>
+    </div>
+
+    <div class="loans-grid" id="loansGrid">
+      <!-- Injected by JS -->
+    </div>
+
+    <!-- Govt Subsidy Cards -->
+    <h3 class="subsection-title">🏛️ Government Interest Subsidy & Guarantee Schemes</h3>
+    <div class="subsidy-grid" id="subsidyGrid">
+      <!-- Injected by JS -->
+    </div>
+
+    <!-- EMI Calculator -->
+    <div class="calc-card" id="calculator">
+      <h3>🧮 Loan EMI Estimator</h3>
+      <p class="calc-note">This is an estimate only — not a lender quote.</p>
+      <div class="calc-grid">
+        <div class="form-group">
+          <label>Loan Amount (₹)</label>
+          <input type="number" id="calcAmount" placeholder="e.g. 500000" min="10000" />
+        </div>
+        <div class="form-group">
+          <label>Interest Rate (% per year)</label>
+          <input type="number" id="calcRate" placeholder="e.g. 9.65" step="0.01" />
+        </div>
+        <div class="form-group">
+          <label>Repayment Tenure (Years)</label>
+          <input type="number" id="calcTenure" placeholder="e.g. 15" min="1" max="20" />
+        </div>
+        <div class="form-group">
+          <label>Moratorium (Months)</label>
+          <input type="number" id="calcMoratorium" placeholder="e.g. 12" min="0" />
+        </div>
+      </div>
+      <button class="btn-primary" onclick="calculateEMI()">Calculate EMI</button>
+      <div id="calcResult" class="calc-result hidden"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── RESOURCES / CONTENT ───────────────── -->
+<section class="section section-dark" id="content">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">📚 Guides</span>
+      <h2>Resources & Guidance</h2>
+      <p>Everything you need to apply successfully — from document checklists to fraud prevention.</p>
+    </div>
+
+    <div class="resources-grid">
+      <!-- Doc Checklist -->
+      <div class="resource-card">
+        <div class="resource-icon">📋</div>
+        <h3>Document Checklist</h3>
+        <div class="checklist-tabs">
+          <button class="tab-btn active" data-tab="academic">Academic</button>
+          <button class="tab-btn" data-tab="identity">Identity</button>
+          <button class="tab-btn" data-tab="income">Income</button>
+          <button class="tab-btn" data-tab="loan-docs">Loan</button>
+        </div>
+        <div class="tab-content active" id="tab-academic">
+          <ul class="check-list">
+            <li>✅ Class 10 marksheet / certificate</li>
+            <li>✅ Class 12 marksheet / certificate</li>
+            <li>✅ Latest semester marksheet (for renewal)</li>
+            <li>✅ Entrance test scorecard / rank letter</li>
+            <li>✅ Admission letter / bonafide certificate / college ID</li>
+            <li>✅ Current year tuition fee receipt & official fee structure</li>
+            <li>✅ Gap certificate (if applicable)</li>
+            <li>✅ Course duration & institute recognition proof</li>
+          </ul>
+        </div>
+        <div class="tab-content" id="tab-identity">
+          <ul class="check-list">
+            <li>✅ Aadhaar card (masked copy where permitted)</li>
+            <li>✅ Domicile / residence certificate</li>
+            <li>✅ Jan Aadhaar (for Rajasthan schemes)</li>
+            <li>✅ Bank passbook / cancelled cheque (IFSC visible)</li>
+            <li>✅ Recent photograph & signature</li>
+            <li>✅ PAN (where required by lender)</li>
+            <li>✅ UDID card (for PwD applicants)</li>
+            <li>✅ Passport (for overseas study)</li>
+          </ul>
+        </div>
+        <div class="tab-content" id="tab-income">
+          <ul class="check-list">
+            <li>✅ Family income certificate (issued by competent authority)</li>
+            <li>✅ Salary slip / employer certificate / ITR / pension proof</li>
+            <li>✅ Caste/category certificate (SC/ST/OBC/SBC/EBC/DNT)</li>
+            <li>✅ EWS certificate (where applicable)</li>
+            <li>✅ Minority certificate/declaration (where required)</li>
+            <li>✅ Disability certificate / UDID</li>
+            <li>✅ Death certificate (for orphan / martyr ward)</li>
+            <li>✅ Ex-serviceman/CAPF proof (if applying under service-ward scheme)</li>
+          </ul>
+        </div>
+        <div class="tab-content" id="tab-loan-docs">
+          <ul class="check-list">
+            <li>✅ Signed loan application form + photographs</li>
+            <li>✅ Student KYC: PAN, Aadhaar, address proof</li>
+            <li>✅ Co-borrower (parent/guardian) KYC & income proof</li>
+            <li>✅ Last 6 months bank statements</li>
+            <li>✅ Scholarship / assistantship letter (if any)</li>
+            <li>✅ Asset-liability statement (if required)</li>
+            <li>✅ Collateral title deeds / valuation (if required)</li>
+            <li>✅ Overseas: passport, offer letter, university cost estimate, visa</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- How to Apply -->
+      <div class="resource-card">
+        <div class="resource-icon">🗺️</div>
+        <h3>How to Apply (NSP)</h3>
+        <ol class="steps-list">
+          <li><strong>OTR Registration</strong> – Visit <a href="https://scholarships.gov.in/" target="_blank" rel="noopener">scholarships.gov.in</a> → Register with Aadhaar → Get 14-digit OTR ID</li>
+          <li><strong>Select Scheme</strong> – Browse All-Scholarships → Open scheme card → Read eligibility & deadline carefully</li>
+          <li><strong>Fill Application</strong> – Login with OTR ID → Fill academic, bank, income details</li>
+          <li><strong>Upload Documents</strong> – JPG/PDF under size limit → Marksheets, certificate, income proof</li>
+          <li><strong>Institute Verification</strong> – Submit at college scholarship office before institute deadline</li>
+          <li><strong>Track Status</strong> – Login to NSP → Application Status; payment via PFMS → <a href="https://pfms.nic.in/" target="_blank" rel="noopener">pfms.nic.in</a></li>
+        </ol>
+        <div class="tip-box">💡 <strong>Tip:</strong> Students with disabilities must give UDID data-sharing consent on the UDID portal <em>before</em> applying on NSP.</div>
+      </div>
+
+      <!-- Rajasthan SSO Guide -->
+      <div class="resource-card">
+        <div class="resource-icon">🏜️</div>
+        <h3>Rajasthan SSO Guide</h3>
+        <ol class="steps-list">
+          <li>Create/recover SSO ID at <a href="https://sso.rajasthan.gov.in/" target="_blank" rel="noopener">sso.rajasthan.gov.in</a></li>
+          <li>Ensure <strong>Jan Aadhaar</strong> family data is current (<a href="https://janaadhaar.rajasthan.gov.in/" target="_blank" rel="noopener">janaadhaar.rajasthan.gov.in</a>)</li>
+          <li>Login to SSO → Open Scholarship / SJE / College Education service</li>
+          <li>Select: Academic year → Department → Scheme → Course → Year</li>
+          <li>Upload JPG/PDF scans (usually ≤512 KB each)</li>
+          <li>Submit → Save application number → Check objections regularly</li>
+          <li>Submit physical documents to college nodal office before the institute deadline</li>
+        </ol>
+        <div class="tip-box">🔑 <strong>Forgot SSO ID?</strong> SMS <code>RJ SSO</code> to <strong>9223166166</strong> from your registered mobile.</div>
+      </div>
+
+      <!-- Glossary -->
+      <div class="resource-card">
+        <div class="resource-icon">📖</div>
+        <h3>Loan Glossary (Plain Language)</h3>
+        <div class="glossary-list">
+          <div class="gloss-row"><span class="gloss-term">Scholarship</span><span class="gloss-def">Money given to you — no repayment if you follow the rules.</span></div>
+          <div class="gloss-row"><span class="gloss-term">Education Loan</span><span class="gloss-def">Borrowed money — you MUST repay principal + interest as per bank contract.</span></div>
+          <div class="gloss-row"><span class="gloss-term">Interest Subsidy</span><span class="gloss-def">Govt pays some interest for a defined period. Principal repayment is still yours.</span></div>
+          <div class="gloss-row"><span class="gloss-term">Credit Guarantee</span><span class="gloss-def">Govt protects the bank, NOT you. You still must repay.</span></div>
+          <div class="gloss-row"><span class="gloss-term">Collateral</span><span class="gloss-def">Asset (like property) pledged to the bank as security.</span></div>
+          <div class="gloss-row"><span class="gloss-term">Co-Borrower</span><span class="gloss-def">Parent / guardian who shares legal repayment responsibility with you.</span></div>
+          <div class="gloss-row"><span class="gloss-term">Margin</span><span class="gloss-def">Portion of course cost you/family pay from your own pocket.</span></div>
+          <div class="gloss-row"><span class="gloss-term">Moratorium</span><span class="gloss-def">Break period (course + extra months) before EMI starts. Interest still accrues!</span></div>
+          <div class="gloss-row"><span class="gloss-term">Floating Rate</span><span class="gloss-def">Your EMI can go up or down as the benchmark rate changes.</span></div>
+          <div class="gloss-row"><span class="gloss-term">Processing Fee</span><span class="gloss-def">Bank's one-time charge for processing your loan. Check GST separately.</span></div>
+        </div>
+      </div>
+
+      <!-- Discovery Platforms -->
+      <div class="resource-card">
+        <div class="resource-icon">🔍</div>
+        <h3>Official Discovery Platforms</h3>
+        <div class="platform-links">
+          <a href="https://scholarships.gov.in/" target="_blank" rel="noopener" class="platform-link">
+            <span>🏛️</span>
+            <div><strong>National Scholarship Portal (NSP)</strong><small>Apply for central & state schemes, track payment</small></div>
+          </a>
+          <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener" class="platform-link">
+            <span>🔎</span>
+            <div><strong>MyScheme</strong><small>Discover central & state schemes by your profile</small></div>
+          </a>
+          <a href="https://scholarship.rajasthan.gov.in/" target="_blank" rel="noopener" class="platform-link">
+            <span>🏜️</span>
+            <div><strong>Rajasthan Scholarship Portal</strong><small>All Rajasthan state scholarships</small></div>
+          </a>
+          <a href="https://www.buddy4study.com/" target="_blank" rel="noopener" class="platform-link">
+            <span>🎓</span>
+            <div><strong>Buddy4Study</strong><small>Private & CSR scholarship search</small></div>
+          </a>
+          <a href="https://pmvidyalaxmi.co.in/" target="_blank" rel="noopener" class="platform-link">
+            <span>🏦</span>
+            <div><strong>PM-Vidyalaxmi Portal</strong><small>Education loans for QHEI students</small></div>
+          </a>
+          <a href="https://www.jansamarth.in/" target="_blank" rel="noopener" class="platform-link">
+            <span>💼</span>
+            <div><strong>JanSamarth</strong><small>Skill loans & credit-linked govt schemes</small></div>
+          </a>
+          <a href="https://pfms.nic.in/" target="_blank" rel="noopener" class="platform-link">
+            <span>💳</span>
+            <div><strong>PFMS</strong><small>Track your scholarship payment status</small></div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Fraud Prevention -->
+      <div class="resource-card fraud-card">
+        <div class="resource-icon">🚨</div>
+        <h3>Fraud Prevention — Stay Safe!</h3>
+        <ul class="fraud-list">
+          <li>🚫 <strong>Never pay</strong> anyone promising guaranteed scholarship selection or faster NSP approval</li>
+          <li>🚫 <strong>Never share</strong> OTP, UPI PIN, ATM PIN, net-banking password with anyone</li>
+          <li>🚫 <strong>Never send</strong> full Aadhaar or bank credentials to unofficial WhatsApp numbers</li>
+          <li>✅ Check domain carefully — official govt sites use <code>.gov.in</code></li>
+          <li>✅ Report fraud to Buddy4Study: <a href="mailto:reportfraud@buddy4study.com">reportfraud@buddy4study.com</a></li>
+          <li>✅ Cybercrime helpline: <strong>1930</strong> | <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a></li>
+          <li>✅ Keep application number, receipt & email trail safely</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── SUPPORT / HELPLINES ───────────────── -->
+<section class="section" id="support">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🤝 Connect</span>
+      <h2>Help & Support</h2>
+      <p>Official verified helpline numbers and emails. Always confirm from the official website before sharing personal information.</p>
+    </div>
+
+    <!-- Email Composer -->
+    <div class="email-composer-card">
+      <h3>✉️ Draft an Email</h3>
+      <p>Select the department and we'll draft a template email for you. <strong>Review before sending!</strong></p>
+      <div class="form-grid" style="max-width:700px">
+        <div class="form-group">
+          <label>Select Department</label>
+          <select id="emailDept">
+            <option value="">Choose...</option>
+            <option value="nsp">NSP – National Scholarship Portal</option>
+            <option value="pfms">PFMS – Payment Support</option>
+            <option value="myscheme">MyScheme</option>
+            <option value="pmvidyalaxmi">PM-Vidyalaxmi</option>
+            <option value="sbi">SBI Education Loan</option>
+            <option value="rajscholarship">Rajasthan Scholarship Portal</option>
+            <option value="rajsje">Rajasthan SJE</option>
+            <option value="ugc">UGC</option>
+            <option value="sbiasha">SBI Asha Scholarship</option>
+            <option value="reliance">Reliance Foundation</option>
+            <option value="sdef">SDEF Scholarship</option>
+            <option value="sitaramjindal">Sitaram Jindal Foundation</option>
+            <option value="buddy4study">Buddy4Study</option>
+            <option value="kotakkanya">Kotak Kanya Scholarship</option>
+            <option value="tatapankh">Tata Capital Pankh</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Query Type</label>
+          <select id="emailQueryType">
+            <option value="status">Application Status</option>
+            <option value="payment">Payment Not Received</option>
+            <option value="eligibility">Eligibility Query</option>
+            <option value="document">Document Submission</option>
+            <option value="renewal">Renewal Process</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group full-width">
+          <label>Your Name & Application/Reference Number</label>
+          <input type="text" id="emailName" placeholder="e.g. Priya Sharma, App# NSP2026XXXXXXXX" />
+        </div>
+      </div>
+      <button class="btn-primary" onclick="draftEmail()">📝 Generate Email Draft</button>
+      <div id="emailDraft" class="email-draft hidden"></div>
+    </div>
+
+    <!-- Helplines Grid -->
+    <div class="helplines-grid" id="helplinesGrid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── CONTACT US & FEEDBACK ───────────────── -->
+<section class="section section-dark" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">📬 Get in Touch</span>
+      <h2>Contact Us & Suggestions</h2>
+      <p>Have an idea to improve the portal, a new scholarship or loan scheme to add, or general feedback? We'd love to hear from you!</p>
+    </div>
+
+    <div class="contact-wrapper">
+      <!-- Direct Email Spotlight Card -->
+      <div class="contact-card primary-contact-card">
+        <div class="contact-badge">✉️ Official Direct Email</div>
+        <h3 class="contact-title">We Value Your Voice</h3>
+        <p class="contact-card-sub">
+          Whether you are a student looking for guidance, an educator with suggestions, or someone with updated scholarship deadlines, send us an email directly:
+        </p>
+
+        <div class="contact-email-box">
+          <span class="contact-email-icon">📬</span>
+          <div class="contact-email-info">
+            <span class="contact-email-label">Official Inbox (Suggestions & Feedback)</span>
+            <a href="mailto:ScholarPathIndia@proton.me" class="contact-email-address" id="contactEmailAddress">ScholarPathIndia@proton.me</a>
+          </div>
+          <button class="btn-copy-email" onclick="copyContactEmail(this)" title="Copy email address">
+            <span class="copy-text">📋 Copy</span>
+          </button>
+        </div>
+
+        <div class="contact-actions">
+          <a href="mailto:ScholarPathIndia@proton.me?subject=ScholarPath%20India%20-%20Suggestion%20%2F%20Feedback" class="btn-primary">
+            🚀 Open Mail App
+          </a>
+          <button class="btn-secondary" onclick="focusFeedbackForm()">
+            ✍️ Quick Web Message
+          </button>
+        </div>
+
+        <div class="contact-pills-row">
+          <div class="contact-pill">
+            <span class="pill-icon">💡</span>
+            <div>
+              <strong>Suggestions &amp; Ideas</strong>
+              <small>Feature requests, better tools, UI thoughts</small>
+            </div>
+          </div>
+          <div class="contact-pill">
+            <span class="pill-icon">📝</span>
+            <div>
+              <strong>Scheme Corrections</strong>
+              <small>New scholarships, rate revisions, updated dates</small>
+            </div>
+          </div>
+          <div class="contact-pill">
+            <span class="pill-icon">❓</span>
+            <div>
+              <strong>General Inquiries</strong>
+              <small>Questions about the portal or support</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Quick Mail Form -->
+      <div class="contact-card form-contact-card" id="feedbackFormBlock">
+        <h3 class="contact-title">💬 Send a Message or Suggestion</h3>
+        <p style="color:var(--text2); font-size:0.875rem; margin-bottom:18px;">
+          Type your message below. Clicking send will prepare an email directly to <strong>ScholarPathIndia@proton.me</strong>!
+        </p>
+        <form id="contactFeedbackForm" onsubmit="handleContactSubmit(event)">
+          <div class="form-group" style="margin-bottom:14px;">
+            <label for="contactSenderName">Your Name &amp; Role / Course</label>
+            <input type="text" id="contactSenderName" placeholder="e.g. Ananya Patel (B.Tech 2nd Year, Jaipur)" required />
+          </div>
+
+          <div class="form-group" style="margin-bottom:14px;">
+            <label for="contactCategory">Category of Inquiry</label>
+            <select id="contactCategory" required>
+              <option value="Suggestion for Improvement">💡 Suggestion for the Portal</option>
+              <option value="New Scholarship or Loan Scheme">📝 New Scholarship or Loan to Add</option>
+              <option value="Scheme Data Update / Correction">🔄 Scheme Correction or Date Update</option>
+              <option value="General Feedback">⭐ General Student Feedback</option>
+              <option value="Other Inquiry">📬 Other Inquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom:18px;">
+            <label for="contactMessage">Your Message / Feedback</label>
+            <textarea id="contactMessage" rows="5" placeholder="Share your suggestions, scheme details, or feedback with us..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
+            📨 Send to ScholarPathIndia@proton.me
+          </button>
+        </form>
+        <div id="contactFormResult" class="hidden" style="margin-top:14px; padding:12px; border-radius:10px; font-size:0.875rem;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── GMAIL LOGIN ───────────────── -->
+<section class="section" id="login">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="login.tag">🔐 Student Account</span>
+      <h2 data-i18n="login.title">Sign in with Gmail</h2>
+      <p data-i18n="login.subtitle">Sign in directly with your Gmail account to keep your student profile handy in this browser. No password or OTP is ever asked.</p>
+    </div>
+
+    <div class="login-shell">
+      <div id="loginNotice" class="nav-notice hidden" role="status"></div>
+
+      <!-- Signed Out State (Google OAuth Only) -->
+      <div id="loginSignedOut" class="checker-card login-card">
+        <div class="login-google-box">
+          <h3 data-i18n="login.googleHeading">Direct Google / Gmail Sign-In</h3>
+          <div id="googleSignInSlot" class="google-signin-slot"></div>
+          <p class="login-hint" style="margin-top:14px;" data-i18n="login.subtitle">
+            Sign in directly with your Gmail account to keep your student profile handy in this browser. No password or OTP is ever asked.
+          </p>
+        </div>
+      </div>
+
+      <!-- Signed In State -->
+      <div id="loginSignedIn" class="checker-card login-card hidden">
+        <div class="login-profile-head">
+          <img id="loginUserAvatar" class="login-avatar hidden" alt="Profile picture" />
+          <div id="loginUserInitial" class="login-avatar-initial">G</div>
+          <div class="login-profile-meta">
+            <h3 id="loginUserName">Student</h3>
+            <p id="loginUserEmail" class="login-email-text"></p>
+            <span id="loginAuthBadge" class="login-auth-badge"></span>
+          </div>
+        </div>
+        <div class="login-actions">
+          <a href="#/checker" class="btn-primary" data-i18n="login.goChecker">Go to Eligibility Checker →</a>
+          <button type="button" id="loginSignOutBtn" class="btn-ghost" data-i18n="login.signOut">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── LEGAL TERMS & CONDITIONS MODAL ───────────────── -->
+<div class="modal-overlay" id="termsModal">
+  <div class="modal-box legal-modal-box">
+    <button class="modal-close" onclick="closeTermsModal()">✕</button>
+    <div class="legal-modal-inner">
+      <div class="legal-badge">⚖️ Legal Protection &amp; Terms of Use</div>
+      <h2 style="color:var(--white); font-size:1.4rem; margin-bottom:6px;">Terms of Service &amp; Comprehensive Legal Disclaimer</h2>
+      <p style="color:var(--text3); font-size:0.8rem; margin-bottom:16px;">Effective: Academic Year 2026–2027 | Applicable Jurisdiction: India</p>
+
+      <div class="legal-alert-box">
+        <strong>⚠️ MANDATORY LEGAL NOTICE:</strong> ScholarPath India is an independent, non-governmental, volunteer-curated educational platform created solely for student awareness. By accessing, browsing, or using any tool on this site, you unconditionally agree to and are legally bound by the terms set forth below.
+      </div>
+
+      <div class="legal-clause">
+        <h4>1. Complete Non-Affiliation with Government &amp; Banks</h4>
+        <p>ScholarPath India is <strong>NOT affiliated, associated, authorized, endorsed by, or in any official way connected</strong> with the Government of India, State Governments (including Government of Rajasthan), the Ministry of Education, Ministry of Minority Affairs, UGC, AICTE, State Bank of India (SBI), Reserve Bank of India (RBI), or any other bank, NBFC, or educational trust. All official product names, scheme titles (NSP, PM-Vidyalaxmi, JanSamarth, etc.), logos, and registered trademarks belong exclusively to their respective government departments and banking institutions.</p>
+      </div>
+
+      <div class="legal-clause">
+        <h4>2. Informational Purpose Only — No Guarantee of Approval</h4>
+        <p>All information, scholarship criteria, deadlines, award figures, interest rates, and loan terms provided on this platform are compiled from public circulars, news reports, and aggregator archives. All content is provided strictly on an <strong>"as-is" and "as-available"</strong> basis.</p>
+        <ul>
+          <li>We do <strong>NOT</strong> guarantee scholarship award, sanction, qualification, or disbursement.</li>
+          <li>We do <strong>NOT</strong> guarantee loan sanction, margin exemption, or interest subsidy eligibility.</li>
+          <li>Eligibility Checker and EMI Calculator results are illustrative estimates and do NOT constitute an official lender quote, sanction letter, or government certificate.</li>
+        </ul>
+      </div>
+
+      <div class="legal-clause">
+        <h4>3. Absolute Limitation of Liability &amp; Indemnity</h4>
+        <p>Under no legal theory (contract, tort, negligence, or strict liability) shall ScholarPath India, its creators, developers, contributors, or hosting providers be liable for:</p>
+        <ul>
+          <li>Any direct, indirect, incidental, punitive, or consequential loss or dispute arising from your use of this site.</li>
+          <li>Application rejections, cancelled schemes, missed portal deadlines, or delayed government payments.</li>
+          <li>Financial liabilities, floating interest rate fluctuations, bank processing fees, or non-disbursed funds.</li>
+          <li>Any typographical errors, inaccuracies, or outdated data on the site.</li>
+        </ul>
+        <p>You agree to indemnify and hold harmless the developers of ScholarPath India against any claims, losses, or expenses resulting from your reliance on this site.</p>
+      </div>
+
+      <div class="legal-clause">
+        <h4>4. Mandatory Duty of Independent Verification</h4>
+        <p>Government scheme rules, income caps, and bank benchmark lending rates fluctuate regularly. <strong>Every user (student, parent, guardian) has the sole legal duty to verify all details, deadlines, documents, and rules directly on the respective official government portal (e.g., <a href="https://scholarships.gov.in" target="_blank" rel="noopener">scholarships.gov.in</a>) or official bank branch before submitting applications or making financial commitments.</strong></p>
+      </div>
+
+      <div class="legal-clause">
+        <h4>5. Zero Fee Policy &amp; Anti-Fraud Safeguard</h4>
+        <p>ScholarPath India is 100% free. We <strong>never charge fees</strong> for scheme discovery, matching, or recommendations. We will NEVER solicit OTPs, passwords, Aadhaar OTPs, net banking credentials, or UPI payments.</p>
+      </div>
+
+      <div class="legal-clause">
+        <h4>6. External Links &amp; Third-Party Services</h4>
+        <p>This portal contains hyperlinks to external government and banking websites. ScholarPath India exercises no control over third-party content, server uptime, security, or privacy practices. Accessing external links is solely at your own risk.</p>
+      </div>
+
+      <div class="legal-clause">
+        <h4>7. Severability &amp; Jurisdiction</h4>
+        <p>If any provision of this agreement is deemed unlawful or unenforceable, the remaining provisions shall remain fully in effect. Any dispute or legal inquiry arising out of this portal shall be subject to the exclusive jurisdiction of the competent courts in India.</p>
+      </div>
+
+      <button class="btn-primary" style="width:100%; justify-content:center; margin-top:20px;" onclick="closeTermsModal()">
+        ✅ I Understand &amp; Agree to Terms
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────── FOOTER ───────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-icon">🎓</span><span class="logo-text">ScholarPath<span class="logo-accent">India</span></span></div>
+        <p>Your Guide to Scholarships &amp; Education Loans in India. No login needed. Free forever.</p>
+        <p style="margin-top:8px; font-size:0.85rem; color:var(--text2);">
+          📬 <strong>Contact:</strong> <a href="mailto:ScholarPathIndia@proton.me" style="color:var(--accent); font-weight:600;">ScholarPathIndia@proton.me</a>
+        </p>
+        <div class="footer-legal-badge">
+          <a href="javascript:void(0)" onclick="openTermsModal()" class="footer-terms-btn">
+            ⚖️ View Full Terms, Conditions &amp; Legal Disclaimer →
+          </a>
+        </div>
+        <p class="footer-disclaimer">Disclaimer: ScholarPath India is an independent informational platform and is not affiliated with
+          any government body or financial institution. Scholarship and loan details, deadlines and eligibility information are based
+          on available sources and website updates as of the last updated date. Information may change, become outdated or contain errors
+          without notice. We do not guarantee accuracy, completeness, eligibility or approval of any scholarship or loan application.
+          Eligibility results are indicative only and do not guarantee benefits. Users must independently verify all details through 
+          official sources before applying or making decisions. We are not responsible for third-party changes, decisions or services. 
+          Use of this platform is at your own discretion and subject to applicable laws.
+
+© 2026 ScholarPath India. Built to empower students.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#/scholarships">Scholarships</a>
+        <a href="#/loans">Education Loans</a>
+        <a href="#/content">Resources</a>
+        <a href="#/support">Support &amp; Helplines</a>
+        <a href="#/contact">Contact &amp; Feedback 📬</a>
+        <a href="#/checker">Eligibility Checker</a>
+        <a href="javascript:void(0)" onclick="openTermsModal()">Terms &amp; Disclaimer ⚖️</a>
+      </div>
+      <div class="footer-links">
+        <h4>Official Portals</h4>
+        <a href="https://scholarships.gov.in/" target="_blank" rel="noopener">NSP – scholarships.gov.in</a>
+        <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">MyScheme</a>
+        <a href="https://scholarship.rajasthan.gov.in/" target="_blank" rel="noopener">Rajasthan Scholarships</a>
+        <a href="https://pmvidyalaxmi.co.in/" target="_blank" rel="noopener">PM-Vidyalaxmi</a>
+        <a href="https://pfms.nic.in/" target="_blank" rel="noopener">PFMS Payment Tracker</a>
+        <a href="https://www.jansamarth.in/" target="_blank" rel="noopener">JanSamarth</a>
+      </div>
+      <div class="footer-links">
+        <h4>Data Sources</h4>
+        <a href="https://scholarships.gov.in/" target="_blank" rel="noopener">NSP (scholarships.gov.in)</a>
+        <a href="https://sbi.bank.in/" target="_blank" rel="noopener">SBI (WEB)</a>
+        <a href="https://sje.rajasthan.gov.in/" target="_blank" rel="noopener">Rajasthan WEB</a>
+        <a href="https://www.buddy4study.com/" target="_blank" rel="noopener">Buddy4Study</a>
+        <a href="https://www.ugc.gov.in/" target="_blank" rel="noopener">UGC WEB</a>
+        <small>Data snapshot: Nov 2026. Rates & deadlines may change.</small>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Built with ❤️ for every student in India. Data ON Nov 2026 · <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">Report Cyber Fraud: 1930</a> · <a href="javascript:void(0)" onclick="openTermsModal()" style="color:var(--text2); text-decoration:underline;">Terms &amp; Conditions</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'instant'})">↑</button>
+
+<script src="data.js?v=3"></script>
+<script src="states.js?v=3"></script>
+<script src="rules.js?v=3"></script>
+<script src="engine.js?v=3"></script>
+<script src="legacy-matcher.js?v=3"></script>
+<script src="plan.js?v=3"></script>
+<script src="locales/en.js?v=3"></script>
+<script src="locales/hi.js?v=3"></script>
+<script src="i18n.js?v=3"></script>
+<script src="app.js?v=3"></script>
+<script src="navigator.js?v=3"></script>
+<script src="auth.js?v=5"></script>
+</body>
+</html>
